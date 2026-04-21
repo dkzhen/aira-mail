@@ -308,13 +308,19 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); line
 @media (max-width: 767px) {
   .nav-links { display: none; }
   .hero { padding: 60px 0 48px; }
+  .hero-grid { gap: 40px; }
+  .hero-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero-badge { margin-bottom: 20px; }
   .hero-title { font-size: 2rem; }
-  .generate-box { padding: 12px; }
+  .hero-desc { max-width: 100%; }
+  .generate-box { padding: 12px; width: 100%; }
   .email-input-wrap { flex-direction: column; }
   .email-field { padding: 4px 4px 4px 12px; }
   .email-input-wrap .btn { width: 100%; justify-content: center; }
   .feature-tags { justify-content: center; }
   .email-display { width: 100%; text-align: center; font-size: 0.9rem; word-break: break-all; }
+  .hero-preview { padding: 0; }
+  .preview-card { max-width: 100%; margin: 0 auto; }
   .features-grid { grid-template-columns: 1fr; }
   .domains-grid { grid-template-columns: 1fr; }
   .steps { flex-direction: column; }
@@ -326,5 +332,4 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); line
   .active-address { word-break: break-all; font-size: 0.85rem; }
   .active-actions { display: flex; width: 100%; gap: 8px; }
   .active-actions .btn { flex: 1; justify-content: center; }
-  .preview-card { max-width: 100%; }
 }
