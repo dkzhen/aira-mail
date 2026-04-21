@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiraMail — Temporary Email, Instantly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpeg" href="airamail-logo-ref.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <img src="airamail-logo-ref.jpg" alt="AiraMail" width="38" height="38" style="border-radius:10px;object-fit:cover;">
+        </div>
+        <span class="logo-text">Aira<span class="logo-accent">Mail</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#ai">AI</a>
+        <a href="#domains">Domains</a>
+        <a href="#how">How It Works</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left: Content -->
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            AI-Powered Temporary Email
+          </div>
+          <h1 class="hero-title">
+            Temporary Email,<br>
+            <span class="text-gradient">Instantly.</span>
+          </h1>
+          <p class="hero-desc">
+            Generate secure disposable emails powered by AI.
+            No signup, no tracking, no hassle.
+          </p>
+
+          <!-- Generate Form -->
+          <div class="generate-box" id="generateBox">
+            <div class="email-input-wrap">
+              <div class="email-field">
+                <input type="text" class="email-display" id="emailDisplay" value="yourname@airamail.com" readonly>
+              </div>
+              <button class="btn btn-primary" id="btnGenerate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Create Inbox
+              </button>
+            </div>
+            <div class="domain-select-wrap">
+              <select class="domain-select" id="domainSelect">
+                <option value="">Loading domains...</option>
+              </select>
+            </div>
+            <div class="feature-tags">
+              <span class="tag-pill">Free forever</span>
+              <span class="tag-pill">No registration</span>
+              <span class="tag-pill">Auto-delete</span>
+            </div>
+          </div>
+
+          <!-- Active Email Bar (hidden initially) -->
+          <div class="active-email-bar hidden" id="activeEmailBar">
+            <div class="active-email-info">
+              <span class="active-label">Active Inbox</span>
+              <code class="active-address" id="activeAddress">—</code>
+            </div>
+            <div class="active-actions">
+              <button class="btn btn-ghost btn-sm" id="btnCopyEmail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+              <button class="btn btn-ghost btn-sm btn-danger" id="btnDeleteEmail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Inbox Preview -->
+        <div class="hero-preview">
+          <div class="preview-card">
+            <div class="preview-header">
+              <div class="preview-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="preview-title">Inbox</span>
+              <span class="ai-badge">AI</span>
+            </div>
+            <div class="preview-list" id="previewList">
+              <div class="preview-item">
+                <div class="preview-avatar" style="background:linear-gradient(135deg,#7C8CFF,#A8B1FF)">V</div>
+                <div class="preview-body">
+                  <div class="preview-from">VerifyCode</div>
+                  <div class="preview-subject">Your OTP is <span class="otp-highlight">284756</span></div>
+                  <div class="preview-time">Just now</div>
+                </div>
+                <div class="preview-ai-tag">OTP</div>
+              </div>
+              <div class="preview-item">
+                <div class="preview-avatar" style="background:linear-gradient(135deg,#5EEAD4,#3ECDC1)">W</div>
+                <div class="preview-body">
+                  <div class="preview-from">Welcome Team</div>
+                  <div class="preview-subject">Welcome to our platform!</div>
+                  <div class="preview-time">2 min ago</div>
+                </div>
+              </div>
+              <div class="preview-item">
+                <div class="preview-avatar" style="background:linear-gradient(135deg,#F4A6D7,#E8A0BF)">S</div>
+                <div class="preview-body">
+                  <div class="preview-from">Security Alert</div>
+                  <div class="preview-subject">New login detected</div>
+                  <div class="preview-time">5 min ago</div>
+                </div>
+                <div class="preview-ai-tag">Important</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inbox Panel (appears after generate) -->
+  <section class="inbox-panel hidden" id="inboxPanel">
+    <div class="container">
+      <div class="panel-header">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Your Inbox
+        </h2>
+        <div class="panel-actions">
+          <button class="btn btn-ghost btn-sm" id="btnExtractCode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Extract Code
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btnRefresh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+      
+      <!-- OTP Result -->
+      <div class="otp-result hidden" id="otpResult">
+        <span class="otp-label">Extracted Code</span>
+        <code class="otp-value" id="otpValue">—</code>
+        <button class="btn btn-ghost btn-sm" id="btnCopyOtp">Copy</button>
+      </div>
+
+      <!-- Messages List -->
+      <div class="messages-list" id="messagesList">
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <p>No messages yet</p>
+          <span>Waiting for incoming mail...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Features</span>
+        <h2>Why AiraMail?</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(124, 140, 255, 0.1); color: #7C8CFF;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3>Instant Setup</h3>
+          <p>No signup required, ready in seconds. Just click and get your temporary email.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(94, 234, 212, 0.1); color: #5EEAD4;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Private & Anonymous</h3>
+          <p>No tracking, no logs. Your emails are automatically deleted after reading.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(168, 177, 255, 0.1); color: #7C8CFF;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 16a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm1-5h-2V7h2z"/>
+            </svg>
+          </div>
+          <h3>AI Smart Filter</h3>
+          <p>Detect OTP, spam, and important messages automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Section -->
+  <section class="ai-section" id="ai">
+    <div class="container">
+      <div class="ai-grid">
+        <div class="ai-content">
+          <span class="section-label">AI Powered</span>
+          <h2>Smarter Inbox with AI</h2>
+          <p>Our AI engine processes incoming emails to highlight what matters most.</p>
+          <ul class="ai-list">
+            <li>
+              <span class="ai-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Auto categorize emails
+            </li>
+            <li>
+              <span class="ai-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Highlight OTP codes
+            </li>
+            <li>
+              <span class="ai-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Summarize long messages
+            </li>
+            <li>
+              <span class="ai-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Detect phishing emails
+            </li>
+          </ul>
+        </div>
+        <div class="ai-visual">
+          <div class="ai-card">
+            <div class="ai-card-header">
+              <span>AI Detection</span>
+              <span class="ai-status">Active</span>
+            </div>
+            <div class="ai-demo-item">
+              <div class="ai-demo-from">Amazon</div>
+              <div class="ai-demo-subject">Your verification code: <strong>847291</strong></div>
+              <div class="ai-demo-tags">
+                <span class="tag tag-otp">OTP</span>
+                <span class="tag tag-safe">Safe</span>
+              </div>
+            </div>
+            <div class="ai-demo-item">
+              <div class="ai-demo-from">Unknown</div>
+              <div class="ai-demo-subject">Urgent: Verify your account now!!!</div>
+              <div class="ai-demo-tags">
+                <span class="tag tag-spam">Suspicious</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-label">How It Works</span>
+        <h2>Simple Three Steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Generate Email</h3>
+          <p>Click the button to create a random temporary email address instantly.</p>
+        </div>
+        <div class="step-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Receive Instantly</h3>
+          <p>Use the email anywhere. Messages arrive in real-time to your inbox.</p>
+        </div>
+        <div class="step-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Auto Delete</h3>
+          <p>Emails are automatically deleted. No trace left behind.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">
+              <img src="airamail-logo-ref.jpg" alt="AiraMail" width="38" height="38" style="border-radius:10px;object-fit:cover;">
+            </div>
+            <span class="logo-text">Aira<span class="logo-accent">Mail</span></span>
+          </div>
+          <p>AI-powered temporary email service. Secure, private, instant.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Privacy</a>
+          <a href="#">API</a>
+          <a href="https://github.com/DEYLNN/cloudmail-cf" target="_blank">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        © 2026 AiraMail. Built with AI.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Message Modal -->
+  <div class="modal-overlay hidden" id="messageModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalSubject">Message</h3>
+        <button class="btn btn-icon" id="btnCloseModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="text">Text</button>
+        <button class="tab-btn" data-tab="html">HTML</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-content active" id="tabText"></div>
+        <div class="tab-content" id="tabHtml"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
