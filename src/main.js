@@ -2,9 +2,18 @@
  * AiraMail - AI-Powered Temporary Email
  * Clean, minimal, modern UI
  *
- * Config loaded from config.js (not committed to repo)
- * Copy config.example.js → config.js and fill your values
+ * Config loaded from .env file
  */
+
+import './style.css';
+
+// Load config from environment variables
+const CONFIG = {
+  BASE_URL: import.meta.env.VITE_BASE_URL,
+  TOKEN: import.meta.env.VITE_TOKEN,
+  DOMAIN: import.meta.env.VITE_DOMAIN,
+  REFRESH_INTERVAL: parseInt(import.meta.env.VITE_REFRESH_INTERVAL) || 10000
+};
 
 // DOM Elements
 const els = {
@@ -405,5 +414,19 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+// Hide loader when app is ready
+function hideLoader() {
+  const loader = document.getElementById('app-loader');
+  if (loader) {
+    loader.classList.add('hide');
+    setTimeout(() => loader.remove(), 300);
+  }
+}
+
 // Start
 init();
+
+// Hide loader after initialization
+window.addEventListener('load', () => {
+  setTimeout(hideLoader, 500);
+});
